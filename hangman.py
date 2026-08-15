@@ -1,9 +1,31 @@
 import random
-dictionary=["one","two","three","four","five"]
-incorrect=[]
-initial=dictionary[random.randint(0,len(dictionary)-1)]
-word=[]
+import json
 
+def menu():
+    categories=["Marvel", "Animals", "Cartoon", "Minecraft"]
+    global category
+    print("Pick a category:")
+    print("1. Marvel \n2. Animals \n3. Cartoons \n4. Minecraft")
+    option=input()
+    while not option.isdigit() or int(option)<=0 or int(option)>len(categories):
+        print("Invalid choice:")
+        option=input("Please pick again: ")
+    option=int(option)
+    category =(categories[option-1])
+def getWord(category):
+    word=[]
+    category_filepath = "words/" + category + ".json"
+    with open(category_filepath, "r") as file:
+        words = json.load(file)
+    initial=random.choice(words)
+    for i in range (len(initial)):
+        word.append(initial[i]);
+    return word
+
+menu()
+
+incorrect=[]
+word=getWord(category)
 stages = [
     "",
     " O",
@@ -14,9 +36,17 @@ stages = [
     " O\n/|\\\n/ \\"
 ]
 
-for i in range (len(initial)):
-    word.append(initial[i]);
-guess=["-"]*len(word)
+
+def set_guess(word):
+    guess=[]
+    for i in range(len(word)):
+        if word[i]==" ":
+            guess.append(" ")
+        else:
+            guess.append("-")
+    return guess
+guess=set_guess(word)
+
 print(*guess)
 correct=False
 while correct==False:
@@ -45,3 +75,4 @@ if correct:
     print("\nYou win! You guess the word correctly -", ''.join(word))
 else:
     print("\nYou ran out of guesses! The word was ",''.join(word))
+    
