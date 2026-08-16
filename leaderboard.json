@@ -1,0 +1,65 @@
+[
+    {
+        "username": "a",
+        "score": 200,
+        "category": "Marvel",
+        "difficulty": "Easy",
+        "mistakes": 0
+    },
+    {
+        "username": "b",
+        "score": 160,
+        "category": "Marvel",
+        "difficulty": "Easy",
+        "mistakes": 0
+    },
+    {
+        "username": "c",
+        "score": 190,
+        "category": "Marvel",
+        "difficulty": "Easy",
+        "mistakes": 0
+    },
+    {
+        "username": "d",
+        "score": 100,
+        "category": "Marvel",
+        "difficulty": "Easy",
+        "mistakes": 0
+    },
+    {
+        "username": "q",
+        "score": 120,
+        "category": "Marvel",
+        "difficulty": "Easy",
+        "mistakes": 0
+    },
+    {
+        "username": "p",
+        "score": 90,
+        "category": "Marvel",
+        "difficulty": "Easy",
+        "mistakes": 2
+    },
+    {
+        "username": "u",
+        "score": 135,
+        "category": "Marvel",
+        "difficulty": "Easy",
+        "mistakes": 3
+    },
+    {
+        "username": "1",
+        "score": 70,
+        "category": "Marvel",
+        "difficulty": "Medium",
+        "mistakes": 6
+    },
+    {
+        "username": "2",
+        "score": 40,
+        "category": "Marvel",
+        "difficulty": "Medium",
+        "mistakes": 6
+    }
+]
