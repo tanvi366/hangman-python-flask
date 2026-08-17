@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Hangman</title>
+</head>
+<body>
+    {% if setup %}
+
+    <dialog id="gameSettings">
+        <h2>Game Settings</h2>
+        <form method="POST" action="/start">
+            <h3>Choose difficulty:</h3>
+            <label>
+                <input type="radio" name="difficulty" value="8" required>
+                Easy
+            </label>
+            <label>
+                <input type="radio" name="difficulty" value="6">
+                Medium
+            </label>
+            <label>
+                <input type="radio" name="difficulty" value="4">
+                Hard
+            </label>
+            <h3>Choose category:</h3>
+            <label>
+                <input type="radio" name="category" value="Superheros" required>
+                Superheros
+            </label>
+            <label>
+                <input type="radio" name="category" value="Animals">
+                Animals
+            </label>
+            <label>
+                <input type="radio" name="category" value="Cartoon">
+                Cartoon
+            </label>
+            <label>
+                <input type="radio" name="category" value="Minecraft">
+                Minecraft
+            </label>
+            <br><br>
+            <button type="submit">Start Game</button>
+        </form>
+        <a href="/" style="text-decoration:none;">
+            <button>Back to Home</button>
+        </a>
+    </dialog>
+
+    
+    {% else %}
+    <main class="glass-containter">
+    <h1>Hangman</h1>
+    <div class="word-display">
+        <p>{{ guess }}</p>
+    </div>
+        {% if restart %}
+    <div class="game-card">
+    <form method="POST" action="/game">
+        <p>{{ word }}</p>
+        <h2>{{ outcome }}</h2>
+        <h3>Score: {{ score }}</h3>
+        
+        <button type="button" class="restart-button" onclick="restartModal.showModal()">Restart Game</button>
+        <a href="/leaderboard"><button type="button">Leaderboard</button></a>
+
+    </form>
+    {% else %}
+    <div class="guess-section">
+    <form method="POST" action="/game">
+        <input type="text" maxlength="1" name="letter" id="letter" autofocus required>
+        <button type="submit">Guess</button>
+        <p>You guessed: {{ letter }}</p>
+        <p>Incorrect: {{ incorrect }}</p>
+        <pre>{{ hangman }}</pre>
+
+        <button type="button" class="restart-button" onclick="restartModal.showModal()">Restart Game</button>
+
+    </form>
+    </div>
+    </div>
+    {% endif %}
+
+    <dialog id="restartModal" class="restart-modal">
+
+    <h2>Restart Game?</h2>
+
+    <p>Are you sure you want to restart?</p>
+
+    <div class="restart-buttons">
+
+        <a href="/start" class="confirm-restart">
+            Yes, Restart
+        </a>
+
+        <button type="button" class="cancel-button" onclick="restartModal.close()">
+            Cancel
+        </button>
+
+    </div>
+
+    </dialog>
+    </main>
+    {% endif %}
+
+    <script>
+        const popup = document.getElementById("gameSettings");
+        const input = document.getElementById("letter");
+
+        if (popup) {
+            popup.showModal();
+        }
+        if (input){
+            input.value = "";
+            input.focus();
+        }
+        const restartModal = document.getElementById("restartModal");
+
+    </script>
+</body>
+</html>

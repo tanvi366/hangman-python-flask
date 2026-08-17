@@ -1,3 +1,4 @@
+import flask
 import random
 import json
 
@@ -36,16 +37,16 @@ class GameSetup:
     
 
 class HangmanGame:
-    def __init__(self,category,max_guesses,username):
+    def __init__(self,category,max_guesses,username, word=None, guess=None, guessed=None,incorrect=None):
         self.category = category
         self.max_guesses = max_guesses
         self.username = username
 
-        self.word = self.get_word()
-        self.guess = self.set_guess()
+        self.word = word if word else self.get_word()
+        self.guess = guess if guess else self.set_guess()
 
-        self.guessed = []
-        self.incorrect = []
+        self.guessed = guessed if guessed else []
+        self.incorrect = incorrect if incorrect else []
         self.correct = False
 
     def get_word(self):
@@ -57,10 +58,10 @@ class HangmanGame:
     def set_guess(self):
         guess = []
         for i in range(len(self.word)):
-            if self.word[i]==" ":
-                guess.append(" ")
+            if not self.word[i].isalpha():
+                guess.append(self.word[i])
             else:
-                guess.append("-")
+                guess.append("_")
         return guess
 
     def draw_hangman(self):
@@ -91,22 +92,24 @@ class HangmanGame:
                 " O\n/|\\",
                 " O\n/|\\\n/",
                 " O\n/|\\\n/ \\",
-                " O\n/|\\\n/ \\\n====",
-                " O\n/|\\\n/ \\\n====\n ||"
+                " O\n/|\\\n/ \\\n===",
+                " O\n/|\\\n/ \\\n===\n ||"
             ]
-        return stages[len(self.incorrect)]
+        return stages[min(len(self.incorrect),self.max_guesses)]
 
     def display_word(self):
-        print("Word: ", *self.guess)
+        return "".join(self.word)
+        #print("Word: ", *self.guess)
 
-    def get_letter(self):
-        letter = str(input("\nEnter a letter:")).lower()
-        while len(letter) != 1 or letter.isnumeric() or (letter in self.incorrect) or (letter in self.guessed):
-            if letter in self.guessed:
-                print("You have already guessed this letter.")
-            else:
-                print("Invalid guess.")
-            letter=str(input("\nenter a letter:")).lower()
+    def display_guess(self):
+        return "".join(self.guess)
+
+    def get_letter(self,letter):
+        letter = letter.lower()
+        if len(letter) != 1 or letter.isnumeric() or not letter.isalpha():
+            return "Invalid"
+        if (letter in self.incorrect) or (letter in self.guessed):
+            return "You have already guessed this."
         return letter
 
 
@@ -119,7 +122,8 @@ class HangmanGame:
                 found = True
 
         if not found:
-            self.incorrect.append(letter)
+            if len(letter)==1:
+                self.incorrect.append(letter)
 
     def has_won(self):
         return self.guess == self.word
@@ -130,6 +134,9 @@ class HangmanGame:
     def calculate_score(self):
         return ScoreCalculator.calculate(self.word,self.max_guesses,self.incorrect)
 
+    def get_incorrect(self):
+        return self.incorrect
+    
     def play(self):
         print("\nWord:", *self.guess)
         while not self.has_won() and not self.has_lost():
@@ -156,7 +163,7 @@ def main():
     username = input("Enter your username:" ).strip()
 
     while not username:
-        print("Username cannot be empty.")
+        print("\nUsername cannot be empty.")
         username = input("Enter your username: ").strip()
 
     category = GameSetup.pick_category()

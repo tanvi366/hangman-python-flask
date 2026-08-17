@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Leaderboard</title>
+</head>
+
+<body>
+
+    <main class="leaderboard-container">
+
+        <h1>Leaderboard</h1>
+
+        {% if scores %}
+
+            <div class="leaderboard">
+
+                <div class="leaderboard-header">
+                    <span>Rank</span>
+                    <span>Username</span>
+                    <span>Score</span>
+                </div>
+
+                {% for player in scores %}
+
+                    <div class="leaderboard-row">
+
+                        <span class="leaderboard-position">
+                            {{ loop.index }}
+                        </span>
+
+                        <span class="leaderboard-name">
+                            {{ player.username }}
+                        </span>
+
+                        <span class="leaderboard-score">
+                            {{ player.score }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>No scores yet!</p>
+
+        {% endif %}
+
+        <a href="/">
+            <button type="button">Back to Home</button>
+        </a>
+
+    </main>
+
+</body>
+</html>

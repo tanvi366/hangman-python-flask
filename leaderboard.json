@@ -1,47 +1,5 @@
 [
     {
-        "username": "a",
-        "score": 200,
-        "category": "Marvel",
-        "difficulty": "Easy",
-        "mistakes": 0
-    },
-    {
-        "username": "b",
-        "score": 160,
-        "category": "Marvel",
-        "difficulty": "Easy",
-        "mistakes": 0
-    },
-    {
-        "username": "c",
-        "score": 190,
-        "category": "Marvel",
-        "difficulty": "Easy",
-        "mistakes": 0
-    },
-    {
-        "username": "d",
-        "score": 100,
-        "category": "Marvel",
-        "difficulty": "Easy",
-        "mistakes": 0
-    },
-    {
-        "username": "q",
-        "score": 120,
-        "category": "Marvel",
-        "difficulty": "Easy",
-        "mistakes": 0
-    },
-    {
-        "username": "p",
-        "score": 90,
-        "category": "Marvel",
-        "difficulty": "Easy",
-        "mistakes": 2
-    },
-    {
         "username": "u",
         "score": 135,
         "category": "Marvel",
@@ -61,5 +19,47 @@
         "category": "Marvel",
         "difficulty": "Medium",
         "mistakes": 6
+    },
+    {
+        "username": "i",
+        "score": 30,
+        "category": "Superheros",
+        "difficulty": "Easy",
+        "mistakes": 4
+    },
+    {
+        "username": "t",
+        "score": 95,
+        "category": "Superheros",
+        "difficulty": 8,
+        "mistakes": 1
+    },
+    {
+        "username": "t",
+        "score": 75,
+        "category": "Superheros",
+        "difficulty": 8,
+        "mistakes": 1
+    },
+    {
+        "username": "t",
+        "score": 0,
+        "category": "Superheros",
+        "difficulty": 8,
+        "mistakes": 4
+    },
+    {
+        "username": "",
+        "score": 115,
+        "category": "Superheros",
+        "difficulty": 8,
+        "mistakes": 1
+    },
+    {
+        "username": "TEST",
+        "score": 0,
+        "category": "Superheros",
+        "difficulty": 8,
+        "mistakes": 5
     }
 ]

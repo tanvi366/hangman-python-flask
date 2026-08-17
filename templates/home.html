@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Hangman</title>
+</head>
+
+<body>
+
+    <main class="home-container">
+
+        <h1>Hangman</h1>
+
+        <div class="username-section">
+
+            <label for="username">Enter your username:</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Username"
+                maxlength="20"
+                required
+            >
+
+        </div>
+
+        <div class="home-buttons">
+
+            <!-- Start Game -->
+            <a href="/start" id="start-link">
+                <button type="button" id="start-button" disabled>
+                    Start Game
+                </button>
+            </a>
+
+            <!-- Leaderboard -->
+            <a href="/leaderboard">
+                <button type="button">
+                    Leaderboard
+                </button>
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const username = document.getElementById("username");
+        const startButton = document.getElementById("start-button");
+        const startLink = document.getElementById("start-link");
+
+
+        username.addEventListener("input", function () {
+
+            const name = username.value.trim();
+
+            if (name !== "") {
+
+                // Enable Start Game
+                startButton.disabled = false;
+
+                // Send username to Flask
+                startLink.href =
+                    "/start?username=" +
+                    encodeURIComponent(name);
+
+            } else {
+
+                // Disable Start Game
+                startButton.disabled = true;
+
+                startLink.href = "/start";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

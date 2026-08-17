@@ -1,0 +1,998 @@
+/* ========================================
+   GENERAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    padding: 30px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: #222;
+
+    background:
+        radial-gradient(circle at top left, #667eea, transparent 45%),
+        radial-gradient(circle at bottom right, #764ba2, transparent 45%),
+        linear-gradient(135deg, #667eea, #764ba2);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ========================================
+   HEADINGS
+======================================== */
+
+h1 {
+    margin: 0 0 30px;
+
+    color: white;
+
+    font-size: 3rem;
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    text-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+h3 {
+    color: #444;
+}
+
+
+/* ========================================
+   GAME CONTAINER
+======================================== */
+
+.glass-containter {
+    width: min(700px, 95vw);
+
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+}
+
+
+/* ========================================
+   WORD DISPLAY
+======================================== */
+
+.word-display {
+    margin: 25px 0;
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.word-display p {
+    margin: 0;
+
+    color: white;
+
+    font-size: 2rem;
+    font-weight: bold;
+
+    letter-spacing: 8px;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   GUESS SECTION
+======================================== */
+
+.guess-section {
+    margin-top: 30px;
+    padding: 25px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   LETTER INPUT
+======================================== */
+
+#letter {
+    width: 70px;
+    height: 60px;
+
+    border: 3px solid #ddd;
+    border-radius: 12px;
+
+    background: white;
+    color: #333;
+
+    font-size: 1.8rem;
+    font-weight: bold;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+#letter:focus {
+    border-color: #667eea;
+
+    box-shadow:
+        0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+
+/* ========================================
+   NORMAL BUTTONS
+======================================== */
+
+button {
+    border: none;
+    border-radius: 10px;
+
+    padding: 12px 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   GAME INFORMATION
+======================================== */
+
+.guess-section p {
+    margin: 15px 0;
+    color: #555;
+}
+
+.guess-section p:first-of-type {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.guess-section p:nth-of-type(2) {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   HANGMAN DRAWING
+======================================== */
+
+pre {
+    display: flex;
+
+    width: 250px;
+    height: 220px;
+
+    margin: 25px auto;
+    padding: 20px;
+
+    background: #1e1e2e;
+    color: #f8f8f2;
+
+    border-radius: 12px;
+
+    font-family: "Courier New", monospace;
+    font-size: 2.0rem;
+    line-height: 1.2;
+
+    text-align: left;
+
+    overflow: hidden;
+
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   GAME OVER CARD
+======================================== */
+
+.game-card {
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2);
+
+    text-align: center;
+}
+
+.game-card p {
+    color: #667eea;
+
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    letter-spacing: 5px;
+}
+
+.game-card h2 {
+    color: #764ba2;
+}
+
+.game-card h3 {
+    color: #555;
+}
+
+
+/* ========================================
+   RESTART BUTTON
+======================================== */
+
+.restart-button {
+    margin-top: 20px;
+    padding: 13px 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e74c3c,
+            #c0392b
+        );
+
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(50, 30, 100, 0.3);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.restart-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(50, 30, 100, 0.4);
+}
+
+
+/* ========================================
+   DIALOGS
+======================================== */
+
+dialog {
+    width: min(90%, 500px);
+
+    border: none;
+    border-radius: 20px;
+
+    padding: 35px;
+
+    background: white;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35);
+
+    animation: modalPop 0.25s ease;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* ========================================
+   GAME SETTINGS
+======================================== */
+
+#gameSettings h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+
+    color: #5a4fcf;
+
+    text-align: center;
+
+    font-size: 2rem;
+}
+
+#gameSettings h3 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+
+    color: #444;
+}
+
+#gameSettings label {
+    display: block;
+
+    margin: 10px 0;
+    padding: 12px 15px;
+
+    border: 2px solid #eee;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+#gameSettings label:hover {
+    border-color: #667eea;
+    background: #f5f6ff;
+}
+
+#gameSettings input[type="radio"] {
+    margin-right: 8px;
+
+    accent-color: #667eea;
+}
+
+#gameSettings button {
+    display: block;
+
+    margin: 20px auto 0;
+}
+
+
+/* ========================================
+   RESTART MODAL
+======================================== */
+
+.restart-modal {
+    width: min(90%, 400px);
+
+    padding: 35px;
+
+    text-align: center;
+}
+
+.restart-modal h2 {
+    margin-top: 0;
+
+    color: #333;
+
+    font-size: 24px;
+}
+
+.restart-modal p {
+    margin-bottom: 25px;
+
+    color: #666;
+}
+
+
+/* ========================================
+   RESTART MODAL BUTTONS
+======================================== */
+
+.restart-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+
+/* Yes */
+
+.confirm-restart {
+    display: inline-block;
+
+    padding: 11px 20px;
+
+    border-radius: 10px;
+
+    background: #e74c3c;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.confirm-restart:hover {
+    background: #c0392b;
+
+    transform: translateY(-2px);
+}
+
+
+/* Cancel */
+
+.cancel-button {
+    padding: 11px 20px;
+
+    border-radius: 10px;
+
+    background: #eee;
+
+    color: #333;
+
+    border: none;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.cancel-button:hover {
+    background: #ddd;
+
+    transform: translateY(-2px);
+
+    box-shadow: none;
+}
+
+
+/* ========================================
+   HOME PAGE
+======================================== */
+
+.home-container {
+    width: min(500px, 90vw);
+
+    padding: 50px 40px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+}
+
+.home-container h1 {
+    margin-bottom: 40px;
+}
+
+
+/* Home buttons in a column */
+
+.home-buttons {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.home-buttons a {
+    display: block;
+
+    width: 220px;
+
+    text-decoration: none;
+}
+
+.home-buttons button {
+    width: 100%;
+
+    padding: 15px 20px;
+
+    font-size: 1.1rem;
+}
+
+
+/* ========================================
+   LEADERBOARD
+======================================== */
+
+.leaderboard-container {
+    width: min(600px, 90vw);
+
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+}
+
+.leaderboard-container p {
+    margin: 30px 0;
+
+    color: white;
+
+    font-size: 1.2rem;
+}
+
+.leaderboard-container a {
+    text-decoration: none;
+}
+
+.leaderboard-container button {
+    width: 220px;
+
+    padding: 15px 20px;
+}
+
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .glass-containter {
+        padding: 25px 20px;
+    }
+
+    .home-container,
+    .leaderboard-container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+
+    .word-display p {
+        font-size: 1.5rem;
+        letter-spacing: 6px;
+    }
+
+    .restart-buttons {
+        flex-direction: column;
+    }
+
+    .confirm-restart,
+    .cancel-button {
+        width: 100%;
+    }
+
+    pre {
+        width: 250px;
+        height: 220px;
+
+        max-width: 100%;
+
+        font-size: 0.85rem;
+        overflow: hidden;
+    }
+}
+
+/* ========================================
+   USERNAME
+======================================== */
+
+.username-section {
+    margin-bottom: 30px;
+}
+
+.username-section label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: white;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#username {
+    width: 220px;
+
+    padding: 13px 15px;
+
+    border: 2px solid #ddd;
+    border-radius: 10px;
+
+    background: white;
+
+    color: #333;
+
+    font-size: 1rem;
+
+    text-align: center;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+#username:focus {
+    border-color: #667eea;
+
+    box-shadow:
+        0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+.home-buttons button:disabled {
+    background: #999;
+
+    color: #ddd;
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+.home-buttons button:disabled:hover {
+    transform: none;
+
+    box-shadow: none;
+}
+/* ========================================
+   LEADERBOARD
+======================================== */
+
+.leaderboard-container {
+    width: min(650px, 95vw);
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+}
+
+
+/* ========================================
+   LEADERBOARD TITLE
+======================================== */
+
+.leaderboard-container h1 {
+    margin-bottom: 30px;
+
+    color: white;
+
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+   LEADERBOARD TABLE
+======================================== */
+
+.leaderboard {
+    width: 100%;
+    margin: 25px 0;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.leaderboard-header {
+    display: grid;
+
+    grid-template-columns: 70px 1fr 100px;
+
+    padding: 12px 20px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    font-size: 0.9rem;
+    font-weight: bold;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* ========================================
+   SCORE ROW
+======================================== */
+
+.leaderboard-row {
+    display: grid;
+
+    grid-template-columns: 70px 1fr 100px;
+
+    align-items: center;
+
+    margin: 10px 0;
+    padding: 16px 20px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 14px;
+
+    color: white;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.leaderboard-row:hover {
+    transform: translateY(-3px);
+
+    background: rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   POSITION
+======================================== */
+
+.leaderboard-position {
+    font-size: 1.2rem;
+    font-weight: bold;
+
+    color: #ffd700;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   USERNAME
+======================================== */
+
+.leaderboard-name {
+    text-align: left;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   SCORE
+======================================== */
+
+.leaderboard-score {
+    text-align: right;
+
+    font-size: 1.2rem;
+    font-weight: bold;
+
+    color: #c4b5fd;
+}
+
+
+/* ========================================
+   TOP 3
+======================================== */
+
+/* First place */
+
+.leaderboard-row:nth-child(2) {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 215, 0, 0.25),
+        rgba(255, 255, 255, 0.1)
+    );
+
+    border-color: rgba(255, 215, 0, 0.4);
+}
+
+
+/* Second place */
+
+.leaderboard-row:nth-child(3) {
+    background: linear-gradient(
+        135deg,
+        rgba(213, 131, 0, 0.2),
+        rgba(255, 255, 255, 0.1)
+    );
+
+    border-color: rgba(192, 192, 192, 0.3);
+}
+
+
+/* Third place */
+
+.leaderboard-row:nth-child(4) {
+    background: linear-gradient(
+        135deg,
+        rgba(205, 127, 50, 0.2),
+        rgba(255, 255, 255, 0.1)
+    );
+
+    border-color: rgba(205, 127, 50, 0.3);
+}
+
+
+/* ========================================
+   NO SCORES
+======================================== */
+
+.leaderboard-container > p {
+    margin: 30px 0;
+
+    color: white;
+
+    font-size: 1.2rem;
+}
+
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.leaderboard-container a {
+    text-decoration: none;
+}
+
+.leaderboard-container button {
+    width: 220px;
+
+    padding: 14px 20px;
+
+    margin-top: 15px;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .leaderboard-container {
+        padding: 30px 15px;
+    }
+
+    .leaderboard-container h1 {
+        font-size: 2.2rem;
+    }
+
+    .leaderboard-header,
+    .leaderboard-row {
+        grid-template-columns: 50px 1fr 75px;
+
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .leaderboard-name {
+        font-size: 0.95rem;
+    }
+
+    .leaderboard-score {
+        font-size: 1rem;
+    }
+}
