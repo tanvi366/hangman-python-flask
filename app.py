@@ -1,12 +1,14 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, session, redirect
-from game import *
-from leaderboard import *
+from game import HangmanGame
+from leaderboard import Leaderboard, Player
+
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "hangman_game_v4"
+app.secret_key = os.environ["SECRET_KEY"]
 leaderboard=Leaderboard()
-
-game=None
 
 @app.route("/")
 def home():

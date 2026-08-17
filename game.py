@@ -1,4 +1,3 @@
-import flask
 import random
 import json
 
@@ -47,7 +46,6 @@ class HangmanGame:
 
         self.guessed = guessed if guessed else []
         self.incorrect = incorrect if incorrect else []
-        self.correct = False
 
     def get_word(self):
         filepath = "words/" + self.category + ".json"
@@ -136,46 +134,3 @@ class HangmanGame:
 
     def get_incorrect(self):
         return self.incorrect
-    
-    def play(self):
-        print("\nWord:", *self.guess)
-        while not self.has_won() and not self.has_lost():
-            letter = self.get_letter()
-            self.make_guess(letter)
-            print()
-            self.display_word()
-            print("Incorrect:", *self.incorrect)
-            print(self.draw_hangman())
-        if  self.has_won():
-            print("\nYou win!")
-        else:
-            print("\nYou ran out of guesses!")
-        print("Word: ", ''.join(self.word).upper())
-        score = self.calculate_score()
-        print("Score:", score)
-        return score
-        
-def main():
-    print("=============================")
-    print("            Hangman")
-    print("=============================")
-
-    username = input("Enter your username:" ).strip()
-
-    while not username:
-        print("\nUsername cannot be empty.")
-        username = input("Enter your username: ").strip()
-
-    category = GameSetup.pick_category()
-    max_guesses = GameSetup.pick_difficulty()
-    game = HangmanGame(category, max_guesses,username)
-    score = game.play()
-    if score > 0:
-        difficulty = GameSetup.get_difficulty_name(max_guesses)
-        player = Player(username,score,category,difficulty,len(game.incorrect))
-    leaderboard = Leaderboard()
-    leaderboard.add_player(player)
-    leaderboard.display()
-
-if __name__ == "__main__":
-    main()

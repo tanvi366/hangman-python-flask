@@ -872,7 +872,7 @@ dialog::backdrop {
 ======================================== */
 
 .leaderboard-name {
-    text-align: left;
+    text-align: centre;
 
     font-size: 1.1rem;
     font-weight: 600;
