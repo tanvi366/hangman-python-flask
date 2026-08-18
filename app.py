@@ -13,8 +13,6 @@ leaderboard=Leaderboard()
 @app.route("/")
 def home():
     return render_template("home.html")
-    #session.clear()
-    #return render_template("index.html", setup=True)
 
 @app.route("/start", methods=["GET","POST"])
 def start_game():
