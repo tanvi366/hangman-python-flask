@@ -1,1 +1,23 @@
-[]
+[
+    {
+        "username": "test",
+        "score": 0,
+        "category": "Superheros",
+        "difficulty": 8,
+        "mistakes": 8
+    },
+    {
+        "username": "banerjee",
+        "score": 10,
+        "category": "Superheros",
+        "difficulty": 8,
+        "mistakes": 8
+    },
+    {
+        "username": "",
+        "score": 240,
+        "category": "Superheros",
+        "difficulty": 4,
+        "mistakes": 4
+    }
+]
